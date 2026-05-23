@@ -1,0 +1,132 @@
+QuizApp 🧠
+
+A simple Python-based quiz application package that demonstrates modular programming using multiple Python modules. This project is designed for beginners to understand how packages and modules work together in Python.
+
+📦 Package Name
+quizapp
+📁 Project Structure
+quizapp/
+│
+├── __init__.py
+├── questions.py
+├── evaluate.py
+├── score.py
+│
+└── main.py
+📘 Modules Overview
+1️⃣ questions.py
+
+This module is responsible for storing and displaying quiz questions.
+
+Features
+Store quiz questions
+Display questions to users
+Retrieve questions by index
+Example Functions
+show_questions()
+get_question(index)
+Sample Code:
+
+
+questions = [
+    {
+        "question": "What is the capital of France?",
+        "answer": "Paris"
+    },
+    {
+        "question": "2 + 2 = ?",
+        "answer": "4"
+    }
+]
+
+def show_questions():
+    for i, q in enumerate(questions, start=1):
+        print(f"{i}. {q['question']}")
+
+def get_question(index):
+    return questions[index]
+2️⃣ evaluate.py
+
+This module checks user answers and evaluates quiz performance.
+
+Features:
+
+Compare user answers with correct answers
+Evaluate all responses
+Example Functions
+check_answer(user_answer, correct_answer)
+evaluate_all()
+Sample Code
+def check_answer(user_answer, correct_answer):
+    return user_answer.strip().lower() == correct_answer.strip().lower()
+
+def evaluate_all(user_answers, questions):
+    score = 0
+
+    for i in range(len(questions)):
+        if check_answer(user_answers[i], questions[i]["answer"]):
+            score += 1
+
+    return score
+3️⃣ score.py
+
+This module calculates and displays quiz results.
+
+Features
+Calculate total marks
+Display score
+Display pass/fail result
+Example Functions
+calculate_score()
+show_result()
+Sample Code
+def calculate_score(correct_answers, total_questions):
+    return (correct_answers / total_questions) * 100
+
+def show_result(score):
+    print(f"Your Score: {score}%")
+
+    if score >= 50:
+        print("Result: Pass ✅")
+    else:
+        print("Result: Fail ❌")
+▶️ Example Usage
+main.py
+from quizapp.questions import questions
+from quizapp.evaluate import evaluate_all
+from quizapp.score import calculate_score, show_result
+
+user_answers = []
+
+for q in questions:
+    ans = input(q["question"] + " ")
+    user_answers.append(ans)
+
+correct = evaluate_all(user_answers, questions)
+
+score = calculate_score(correct, len(questions))
+
+show_result(score)
+🚀 How to Run
+Clone the repository
+git clone <repository-url>
+Navigate to the project folder
+cd quizapp
+Run the application
+python main.py
+🎯 Learning Objectives
+
+This project helps beginners learn:
+
+Python Packages
+Python Modules
+Functions
+Lists & Dictionaries
+User Input Handling
+Basic Project Structure
+✅ Future Improvements
+Add multiple-choice questions
+Timer-based quiz
+Score leaderboard
+GUI version using Tkinter
+Database integration
