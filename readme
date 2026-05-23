@@ -11,10 +11,9 @@ quizapp/
 ├── questions.py
 ├── evaluate.py
 ├── score.py
-│
-└── main.py
-📘 Modules Overview
-1️⃣ questions.py
+|
+| demo.py
+| setup.py
 
 This module is responsible for storing and displaying quiz questions.
 
